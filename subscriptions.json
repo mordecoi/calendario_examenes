@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-11-26T13:30:45.050Z",
+  "updatedAt": "2026-11-26T14:19:25.875Z",
   "subscriptions": [
     {
       "date": "2026-12-01",
@@ -33,7 +33,8 @@
       "div": "A",
       "prof": "JOAQUÍN",
       "subj": "MÉTODOS NUMÉRICOS",
-      "loc": "CAMPUS"
+      "loc": "CAMPUS",
+      "result": "failed"
     },
     {
       "date": "2026-12-03",
