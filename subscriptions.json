@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-11-04T03:15:04.137Z",
+  "updatedAt": "2026-11-26T13:30:40.404Z",
   "subscriptions": [
     {
       "date": "2026-12-01",
@@ -8,7 +8,8 @@
       "div": "G",
       "prof": "BARSEGHIAN",
       "subj": "OPTATIVA I",
-      "loc": "CAMPUS"
+      "loc": "CAMPUS",
+      "result": "passed"
     },
     {
       "date": "2026-12-15",
