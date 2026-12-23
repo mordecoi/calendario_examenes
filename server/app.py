@@ -57,10 +57,21 @@ def read_subscriptions():
     return json.loads(row[0]) if row else None
 
 
+def valid_event(event):
+    """La web usa estos campos para identificar, ordenar y mostrar cada fecha."""
+    if not isinstance(event, dict) or not all(
+            isinstance(event.get(k), str) for k in ('date', 'time', 'div', 'subj')):
+        return False
+    try:
+        datetime.strptime(f"{event['date']} {event['time']}", '%Y-%m-%d %H:%M')
+    except ValueError:
+        return False
+    # strptime acepta "2027-2-5"; la web ordena como texto y necesita ceros
+    return len(event['date']) == 10 and len(event['time']) == 5 and bool(event['subj'])
+
+
 def validate(subscriptions):
-    if not isinstance(subscriptions, list) or not all(
-            isinstance(s, dict) and isinstance(s.get('date'), str)
-            and isinstance(s.get('subj'), str) for s in subscriptions):
+    if not isinstance(subscriptions, list) or not all(map(valid_event, subscriptions)):
         raise ValueError('subscriptions tiene que ser una lista de fechas')
     return subscriptions
 
@@ -123,7 +134,7 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def import_subscriptions(source, force):
-    if read_subscriptions() and not force:
+    if read_subscriptions() is not None and not force:
         sys.exit('Ya hay inscripciones guardadas. Usá --force para reemplazarlas.')
     if source.startswith('https://'):
         with urllib.request.urlopen(source, timeout=20) as res:

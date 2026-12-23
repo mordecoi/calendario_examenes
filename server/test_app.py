@@ -11,7 +11,7 @@ from pathlib import Path
 
 import app
 
-SUB = {'date': '2027-02-15', 'time': '19:00', 'subj': 'INGENIERÍA ECONÓMICA'}
+SUB = {'date': '2027-02-15', 'time': '19:00', 'div': 'A', 'subj': 'INGENIERÍA ECONÓMICA'}
 
 
 class ServerTest(unittest.TestCase):
@@ -51,7 +51,16 @@ class ServerTest(unittest.TestCase):
             self.assertEqual(self.request('/api/subscriptions', body)[0], 400, body)
         self.assertEqual(self.request('/api/subscriptions', b'{}', 'text/plain')[0], 415)
         self.assertEqual(self.request('/api/subscriptions', b' ' * (app.MAX_BODY + 1))[0], 413)
+        for bad in ({'date': '15/02/2027'}, {'date': '2027-2-15'}, {'time': None}, {'div': 1}):
+            body = json.dumps({'subscriptions': [{**SUB, **bad}]}).encode()
+            self.assertEqual(self.request('/api/subscriptions', body)[0], 400, bad)
         self.assertIsNone(app.read_subscriptions())
+
+    def test_import_keeps_saved_empty_list(self):
+        app.write_subscriptions([])
+        with self.assertRaises(SystemExit):
+            app.import_subscriptions('no-se-usa.json', force=False)
+        self.assertEqual(app.read_subscriptions(), [])
 
     def test_static_files(self):
         self.assertIn('name="backend" content="local"', self.request('/')[1])
