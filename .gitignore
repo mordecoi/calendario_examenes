@@ -21,3 +21,6 @@ desktop.ini
 # Node modules (si en el futuro se usa npm)
 node_modules/
 package-lock.json
+
+# Python
+__pycache__/

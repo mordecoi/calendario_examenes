@@ -1,6 +1,6 @@
 import { loadData, getEvents, getMonths, getConfig } from './data.js';
 import { loadSubscriptions, saveSubscriptions, onSyncStatus, hasPendingChanges, flush } from './storage.js';
-import { setToken, getToken, hasWriteAccess } from './cloud.js';
+import { setToken, getToken, hasWriteAccess, SELF_HOSTED } from './cloud.js';
 import { findBrokenSubscriptions, isActive, getDependents } from './locks.js';
 import { initTheme } from './theme.js';
 import { renderMonths, flash } from './calendar.js';
@@ -84,6 +84,7 @@ class App {
         initModalListeners();
         initTheme(() => this.render());
         $('settings-button').addEventListener('click', () => this.configureToken());
+        if (SELF_HOSTED) $('settings-button').classList.add('hidden'); // no usa token
         $('sync-pill').addEventListener('click', () => this.onPillClick());
         $('reset-button').addEventListener('click', () => this.resetAll());
 

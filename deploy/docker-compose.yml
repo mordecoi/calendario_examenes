@@ -1,0 +1,24 @@
+# Desde la raíz del repo:
+#   mkdir -p ~/calendario-datos
+#   UID_GID="$(id -u):$(id -g)" docker compose -f deploy/docker-compose.yml up -d
+name: calendario
+services:
+  calendario:
+    image: python:3.12-slim
+    command: ["python3", "-B", "/app/server/app.py"]
+    user: "${UID_GID:-1000:1000}"
+    restart: unless-stopped
+    mem_limit: 128m
+    cpus: 0.5
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      HOST: 0.0.0.0 # dentro del contenedor; afuera solo se publica en 127.0.0.1
+      DB_PATH: /data/calendario.db
+      PYTHONUNBUFFERED: "1"
+    ports:
+      - "127.0.0.1:8087:8087"
+    volumes:
+      - ..:/app:ro
+      - ${HOME}/calendario-datos:/data
