@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-25T23:15:09.452Z",
+  "updatedAt": "2026-12-25T23:15:22.949Z",
   "subscriptions": [
     {
       "date": "2026-12-01",
@@ -102,6 +102,14 @@
       "div": "A",
       "prof": "FERNANDEZ",
       "subj": "SISTEMAS INTELIGENTES ARTIFICIALES",
+      "loc": "CAMPUS"
+    },
+    {
+      "date": "2027-03-01",
+      "time": "19:00",
+      "div": "A",
+      "prof": "MIGLIAZZO",
+      "subj": "INGENIERÍA ECONÓMICA",
       "loc": "CAMPUS"
     }
   ]
