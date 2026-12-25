@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-25T23:05:11.732Z",
+  "updatedAt": "2026-12-25T23:05:16.627Z",
   "subscriptions": [
     {
       "date": "2026-12-01",
@@ -17,7 +17,8 @@
       "div": "A",
       "prof": "FUNES",
       "subj": "INFORMÁTICA INDUSTRIAL",
-      "loc": "CAMPUS"
+      "loc": "CAMPUS",
+      "result": "passed"
     },
     {
       "date": "2027-02-15",
@@ -51,7 +52,8 @@
       "div": "A",
       "prof": "PASTARINI",
       "subj": "PROGRAMACIÓN DISTRIBUIDA Y COMPONENTES",
-      "loc": "CAMPUS"
+      "loc": "CAMPUS",
+      "result": "failed"
     },
     {
       "date": "2027-02-17",
@@ -92,7 +94,8 @@
       "div": "A",
       "prof": "MERLO",
       "subj": "INGENIERÍA DE SOFTWARE II",
-      "loc": "CAMPUS"
+      "loc": "CAMPUS",
+      "result": "passed"
     }
   ]
 }
