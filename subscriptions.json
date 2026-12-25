@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-25T23:05:42.100Z",
+  "updatedAt": "2026-12-25T23:13:45.563Z",
   "subscriptions": [
     {
       "date": "2026-12-01",
@@ -55,6 +55,14 @@
       "subj": "INGENIERÍA DE SOFTWARE II",
       "loc": "CAMPUS",
       "result": "passed"
+    },
+    {
+      "date": "2027-02-02",
+      "time": "18:00",
+      "div": "A",
+      "prof": "JOAQUÍN",
+      "subj": "MÉTODOS NUMÉRICOS",
+      "loc": "CAMPUS"
     }
   ]
 }
