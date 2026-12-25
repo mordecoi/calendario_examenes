@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-25T23:14:10.129Z",
+  "updatedAt": "2026-12-25T23:14:31.360Z",
   "subscriptions": [
     {
       "date": "2026-12-01",
@@ -78,6 +78,14 @@
       "div": "A",
       "prof": "PASTARINI",
       "subj": "PROGRAMACIÓN DISTRIBUIDA Y COMPONENTES",
+      "loc": "CAMPUS"
+    },
+    {
+      "date": "2027-02-17",
+      "time": "18:30",
+      "div": "A",
+      "prof": "DANIELE",
+      "subj": "PROGRAMACIÓN EFICIENTE",
       "loc": "CAMPUS"
     }
   ]
