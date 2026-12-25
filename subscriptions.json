@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-25T23:13:45.563Z",
+  "updatedAt": "2026-12-25T23:14:01.532Z",
   "subscriptions": [
     {
       "date": "2026-12-01",
@@ -62,6 +62,14 @@
       "div": "A",
       "prof": "JOAQUÍN",
       "subj": "MÉTODOS NUMÉRICOS",
+      "loc": "CAMPUS"
+    },
+    {
+      "date": "2027-02-10",
+      "time": "19:00",
+      "div": "A",
+      "prof": "MASJOAN",
+      "subj": "SEGURIDAD INDUSTRIAL",
       "loc": "CAMPUS"
     }
   ]
