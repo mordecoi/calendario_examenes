@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-11-26T14:19:25.875Z",
+  "updatedAt": "2026-12-25T23:05:11.732Z",
   "subscriptions": [
     {
       "date": "2026-12-01",
@@ -69,14 +69,6 @@
       "subj": "PROYECTO TECNOLÓGICO INTEGRADOR",
       "loc": "CAMPUS",
       "result": "passed"
-    },
-    {
-      "date": "2026-12-02",
-      "time": "19:00",
-      "div": "A",
-      "prof": "MASJOAN",
-      "subj": "SEGURIDAD INDUSTRIAL",
-      "loc": "CAMPUS"
     },
     {
       "date": "2027-02-12",
