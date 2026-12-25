@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-25T23:14:31.360Z",
+  "updatedAt": "2026-12-25T23:14:48.450Z",
   "subscriptions": [
     {
       "date": "2026-12-01",
@@ -86,6 +86,14 @@
       "div": "A",
       "prof": "DANIELE",
       "subj": "PROGRAMACIÓN EFICIENTE",
+      "loc": "CAMPUS"
+    },
+    {
+      "date": "2027-02-26",
+      "time": "17:00",
+      "div": "A",
+      "prof": "PASTARINI",
+      "subj": "DISEÑO AVANZADO DE SOFTWARE",
       "loc": "CAMPUS"
     }
   ]
