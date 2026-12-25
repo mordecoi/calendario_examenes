@@ -1,4 +1,6 @@
-// --- SINCRONIZACIÓN CON GITHUB ---
+// --- SINCRONIZACIÓN CON GITHUB O CON EL SERVIDOR PROPIO ---
+// Si la página la sirve server/app.py (self-hosted), se usa su API y no hace
+// falta token. En GitHub Pages:
 // Las inscripciones viven en el archivo subscriptions.json de la rama "data"
 // (no en main), así no se ensucia el historial ni se re-publica GitHub Pages.
 // Leer no requiere token (repo público). Escribir requiere un token guardado
@@ -10,6 +12,9 @@ const BRANCH = 'data';
 const PATH = 'subscriptions.json';
 const API = `https://api.github.com/repos/${OWNER}/${REPO}`;
 const CONFIG_KEY = 'cloud_sync_config';
+
+const LOCAL_API = './api/subscriptions';
+export const SELF_HOSTED = !!document.querySelector('meta[name="backend"][content="local"]');
 
 let lastSha = null;
 let branchChecked = false;
@@ -30,7 +35,7 @@ export function setToken(token) {
 }
 
 export function hasWriteAccess() {
-    return !!getToken();
+    return SELF_HOSTED || !!getToken();
 }
 
 function headers(extra = {}) {
@@ -57,6 +62,11 @@ function encodeBase64Utf8(str) {
  * @returns {Promise<{subscriptions: Array, missing: boolean}>}
  */
 export async function fetchCloudSubscriptions() {
+    if (SELF_HOSTED) {
+        const res = await fetch(LOCAL_API, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`El servidor respondió ${res.status}`);
+        return res.json();
+    }
     const res = await fetch(`${API}/contents/${PATH}?ref=${BRANCH}`, {
         headers: headers(),
         cache: 'no-store'
@@ -123,6 +133,16 @@ function put(subscriptions, sha) {
 
 /** Guarda las inscripciones en la nube (el último en guardar gana) */
 export async function saveCloudSubscriptions(subscriptions) {
+    if (SELF_HOSTED) {
+        const res = await fetch(LOCAL_API, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ subscriptions }),
+            keepalive: true
+        });
+        if (!res.ok) throw new Error(`El servidor respondió ${res.status}`);
+        return;
+    }
     if (!hasWriteAccess()) throw new Error('Falta el token de GitHub');
     await ensureBranch();
 

@@ -47,6 +47,10 @@ el historial queda limpio y Pages no se vuelve a publicar en cada cambio).
   `☁️ Sincronizado`, `⏳ Guardando…`, `⚠️ Sin subir` (tocalo para reintentar) o `👁️ Solo lectura`.
 - Si la rama `data` no existe, se crea sola en el primer guardado.
 
+## Self-hosted
+
+También se puede correr en un equipo propio con las inscripciones en SQLite: ver [deploy/README.md](deploy/README.md).
+
 ## Actualizar fechas o correlativas
 
 Ver [GUIA_ACTUALIZACION.md](GUIA_ACTUALIZACION.md).
