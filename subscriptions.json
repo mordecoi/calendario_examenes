@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-25T23:14:01.532Z",
+  "updatedAt": "2026-12-25T23:14:10.129Z",
   "subscriptions": [
     {
       "date": "2026-12-01",
@@ -70,6 +70,14 @@
       "div": "A",
       "prof": "MASJOAN",
       "subj": "SEGURIDAD INDUSTRIAL",
+      "loc": "CAMPUS"
+    },
+    {
+      "date": "2027-02-12",
+      "time": "17:00",
+      "div": "A",
+      "prof": "PASTARINI",
+      "subj": "PROGRAMACIÓN DISTRIBUIDA Y COMPONENTES",
       "loc": "CAMPUS"
     }
   ]
