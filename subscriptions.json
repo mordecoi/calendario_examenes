@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-25T23:05:33.779Z",
+  "updatedAt": "2026-12-25T23:05:42.100Z",
   "subscriptions": [
     {
       "date": "2026-12-01",
@@ -19,15 +19,6 @@
       "subj": "INFORMÁTICA INDUSTRIAL",
       "loc": "CAMPUS",
       "result": "passed"
-    },
-    {
-      "date": "2026-11-24",
-      "time": "18:00",
-      "div": "A",
-      "prof": "JOAQUÍN",
-      "subj": "MÉTODOS NUMÉRICOS",
-      "loc": "CAMPUS",
-      "result": "failed"
     },
     {
       "date": "2026-12-03",
